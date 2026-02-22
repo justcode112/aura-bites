@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Bites | Luxury Dining</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+h2 {
+  text-align: center;
+  color: gold;
+  margin-bottom: 40px;
+}
+
+/* LOADER */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: gold;
+  font-size: 30px;
+  z-index: 9999;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  background: rgba(0,0,0,0.95);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: gold;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+/* CART BUCKET TOP RIGHT */
+.cart {
+  background: gold;
+  color: black;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-left: 20px;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5') no-repeat center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 60px;
+  color: gold;
+}
+
+/* BUTTON */
+.btn {
+  padding: 10px 25px;
+  background: gold;
+  color: black;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: orange;
+}
+
+/* MENU */
+.menu {
+  padding: 100px 10%;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #1c1c1c;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h4 {
+  color: gold;
+}
+
+/* FORMS */
+.form-section {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+form input, form textarea {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+/* LOCATION */
+.location {
+  padding: 80px 10%;
+  text-align: center;
+}
+
+iframe {
+  width: 100%;
+  height: 300px;
+  border-radius: 15px;
+  border: none;
+}
+
+/* SOCIAL MEDIA */
+.social {
+  text-align: center;
+  padding: 30px;
+}
+
+.social i {
+  font-size: 25px;
+  margin: 0 15px;
+  color: gold;
+  transition: 0.3s;
+}
+
+.social i:hover {
+  color: orange;
+}
+
+/* POPUP */
+#popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: black;
+  color: gold;
+  padding: 40px;
+  border: 2px solid gold;
+  display: none;
+  z-index: 9999;
+}
+
+</style>
+</head>
+<body>
+
+<div id="loader">Aura Bites Loading...</div>
+
+<header>
+  <div class="logo">Aura Bites</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#booking">Book</a>
+    <a href="#feedback">Feedback</a>
+    <span class="cart">🛒 ₹<span id="total">0</span></span>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to Aura Bites</h1>
+    <a href="#menu" class="btn">Explore Menu</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<!-- MENU -->
+<section id="menu" class="menu">
+<h2>Our Premium Menu</h2>
+
+<!-- STARTERS -->
+<h3 style="color:gold;">Starters</h3>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.uxZyx2BrmtT4eMIt88GfnAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Paneer Tikka</h4>
+<p>₹220</p>
+<button class="btn" onclick="addToCart(220)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://static.vecteezy.com/system/resources/thumbnails/035/250/760/small_2x/ai-generated-egg-rolls-or-spring-rolls-fried-ai-generated-free-photo.jpg">
+<h4>Spring Rolls</h4>
+<p>₹180</p>
+<button class="btn" onclick="addToCart(180)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.h5d3yfTx6APCD1MwlpNJlgHaLH?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Cheese Balls</h4>
+<p>₹200</p>
+<button class="btn" onclick="addToCart(200)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bm9vZGxlc3xlbnwwfHwwfHx8MA%3D%3D">
+<h4>Noodles</h4>
+<p>₹260</p>
+<button class="btn" onclick="addToCart(260)">Add to Cart</button>
+</div>
+
+</div>
+
+
+<!-- MAIN COURSE -->
+<h3 style="color:gold; margin-top:50px;">Main Course</h3>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://tse2.mm.bing.net/th/id/OIP.gvMh3IMjxH4LQYxVVEPSDAHaDt?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Aloo Paratha</h4>
+<p>₹320</p>
+<button class="btn" onclick="addToCart(320)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://th.bing.com/th/id/R.0f1f35f0b9377370c4a62770c407b563?rik=u1b5VYHPpZ0%2bgg&riu=http%3a%2f%2fwww.zeelskitchen.com%2fwp-content%2fuploads%2f2015%2f07%2fVegtable_Biryani.jpg&ehk=YyC6fyyAqPOxwoCcfh5%2bagrdHkkH9OFNIm8hx5pChY0%3d&risl=&pid=ImgRaw&r=0">
+<h4>Veg Biryani</h4>
+<p>₹250</p>
+<button class="btn" onclick="addToCart(250)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.qb5HvIDd5t6QPvLdf_MTDAHaLG?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Paneer Butter Masala</h4>
+<p>₹280</p>
+<button class="btn" onclick="addToCart(280)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://i.ytimg.com/vi/eu8dwuGOn10/maxresdefault.jpg">
+<h4>Dal Chawal</h4>
+<p>₹380</p>
+<button class="btn" onclick="addToCart(380)">Add to Cart</button>
+</div>
+
+</div>
+
+
+<!-- DESSERTS -->
+<h3 style="color:gold; margin-top:50px;">Desserts</h3>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.w6pO5LTVzdtioE0_AKuRCQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Chocolate Lava Cake</h4>
+<p>₹190</p>
+<button class="btn" onclick="addToCart(190)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse1.mm.bing.net/th/id/OIP.FBfWqzTgSMd35iyPVxjrqAHaLH?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Ice Cream Sundae</h4>
+<p>₹150</p>
+<button class="btn" onclick="addToCart(150)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse1.explicit.bing.net/th/id/OIP.wJ3E0GozxvmcmQ_NttXjsgHaFj?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Gulab Jamun</h4>
+<p>₹120</p>
+<button class="btn" onclick="addToCart(120)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.8tK3yx9LG0QTXLSfk85jmwHaE7?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Cheesecake</h4>
+<p>₹210</p>
+<button class="btn" onclick="addToCart(210)">Add to Cart</button>
+</div>
+
+</div>
+
+
+<!-- DRINKS -->
+<h3 style="color:gold; margin-top:50px;">Drinks</h3>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.RQmynfhV_Zq1XUqhFmxADgHaEJ?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Cold Coffee</h4>
+<p>₹140</p>
+<button class="btn" onclick="addToCart(140)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://st4.depositphotos.com/2632165/22546/i/450/depositphotos_225463642-stock-photo-fresh-lime-soda-glass-drink.jpg">
+<h4>Fresh Lime Soda</h4>
+<p>₹90</p>
+<button class="btn" onclick="addToCart(90)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.yxV2VVEZoq1b9RFESId_zgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Mojito</h4>
+<p>₹160</p>
+<button class="btn" onclick="addToCart(160)">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.QNaahYVHLvSYN78Pf-rveAHaLH?rs=1&pid=ImgDetMain&o=7&rm=3">
+<h4>Strawberry Shake</h4>
+<p>₹180</p>
+<button class="btn" onclick="addToCart(180)">Add to Cart</button>
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOKING SECTION -->
+<section id="booking" class="form-section">
+  <div class="form-box">
+    <h2>Book a Table</h2>
+    <form action="https://formspree.io/f/xojnkjnd" method="POST">
+      
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Your Name" required>
+      </div>
+
+      <div class="form-row">
+        <input type="email" name="email" placeholder="Your Email" required>
+      </div>
+
+      <div class="form-row">
+        <input type="date" name="booking_date" required>
+      </div>
+
+      <div class="form-row">
+        <input type="time" name="booking_time" required>
+      </div>
+
+      <button class="btn form-btn">Book Now</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- LOCATION -->
+<section class="location">
+<h2>Our Location</h2>
+<p>Lucknow, Uttar Pradesh</p>
+<iframe src="https://maps.google.com/maps?q=Lucknow,Uttar%20Pradesh&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+<p>Open: 10:00 AM - 11:30 PM</p>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<div class="social">
+  <i class="fab fa-facebook"></i>
+  <i class="fab fa-instagram"></i>
+  <i class="fab fa-twitter"></i>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+<h2>Thank You! 🌟</h2>
+<p>Your form has been submitted successfully.</p>
+<button class="btn" onclick="closePopup()">Close</button>
+</div>
+  <section id="feedback" class="form-section">
+        <h2>Send Feedback</h2>
+<!-- FEEDback-->
+
+<!-- FEEDBACK SECTION -->
+<section id="feedback" class="form-section">
+  <div class="form-box">
+    <h2>Send Feedback</h2>
+    <form action="https://formspree.io/f/xojnkjnd" method="POST">
+
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Your Name" required>
+      </div>
+
+      <div class="form-row">
+        <input type="email" name="email" placeholder="Your Email" required>
+      </div>
+
+      <div class="form-row">
+        <textarea name="feedback" placeholder="Your Feedback..." required></textarea>
+      </div>
+
+      <button class="btn form-btn">Submit Feedback</button>
+    </form>
+  </div>
+</section>
+    </section>
+
+<script>
+
+window.onload = function() {
+  document.getElementById("loader").style.display = "none";
+};
+
+let total = 0;
+function addToCart(price) {
+  total += price;
+  document.getElementById("total").innerText = total;
+}
+
+function showPopup() {
+  setTimeout(() => {
+    document.getElementById("popup").style.display = "block";
+  }, 500);
+}
+
+function closePopup() {
+  document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>

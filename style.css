@@ -1,0 +1,306 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f0f0f;
+  color: white;
+  scroll-behavior: smooth;
+}
+
+/* LOADER */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: gold;
+  font-size: 28px;
+  z-index: 9999;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  background: rgba(0,0,0,0.95);
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: gold;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+nav a:hover {
+  color: gold;
+}
+
+/* CART BUCKET */
+.cart {
+  background: gold;
+  color: black;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-left: 25px;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5') no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.65);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 60px;
+  color: gold;
+  margin-bottom: 20px;
+}
+
+/* BUTTON */
+.btn {
+  padding: 10px 28px;
+  background: gold;
+  color: black;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: orange;
+  transform: scale(1.05);
+}
+
+/* SECTION HEADINGS */
+h2 {
+  text-align: center;
+  color: gold;
+  margin-bottom: 40px;
+}
+
+/* MENU */
+.menu {
+  padding: 120px 10%;
+}
+
+.menu h3 {
+  color: gold;
+  margin-bottom: 20px;
+  margin-top: 40px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #1c1c1c;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 20px;
+  transition: 0.3s ease;
+  box-shadow: 0 0 10px rgba(255,215,0,0.1);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h4 {
+  color: gold;
+  margin: 15px 0 5px;
+}
+
+/* FORMS */
+/* FORM SECTION */
+
+.form-section {
+  padding: 120px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-box {
+  background: #161616;
+  padding: 40px 50px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+}
+
+.form-box h2 {
+  color: gold;
+  margin-bottom: 25px;
+  font-size: 28px;
+}
+
+/* Form rows */
+.form-row {
+  margin-bottom: 15px;
+}
+
+
+/* LOCATION */
+.location {
+  padding: 100px 10%;
+  text-align: center;
+}
+
+iframe {
+  width: 100%;
+  height: 300px;
+  border-radius: 15px;
+  border: none;
+  margin: 20px 0;
+}
+
+/* SOCIAL MEDIA */
+.social {
+  text-align: center;
+  padding: 40px 0;
+}
+
+.social i {
+  font-size: 25px;
+  margin: 0 15px;
+  color: gold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.social i:hover {
+  color: orange;
+  transform: scale(1.2);
+}
+
+/* POPUP */
+#popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: black;
+  color: gold;
+  padding: 40px;
+  border: 2px solid gold;
+  display: none;
+  z-index: 9999;
+  text-align: center;
+  border-radius: 10px;
+}
+
+/* Inputs */
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #222;
+  color: white;
+  font-size: 16px;
+}
+
+.form-row textarea {
+  height: 120px;
+  resize: none;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: gold;
+  background: #2d2d2d;
+}
+
+/* Buttons */
+.form-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  form input,
+  form textarea {
+    width: 100%;
+  }
+
+}
